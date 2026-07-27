@@ -54,7 +54,7 @@ shared_ptr<Entity> CreationUtil::CreatePlayer(Vector2Int position)
         { StatType::CurrentHealth, Const::Stat::Player::INIT_HP },
         { StatType::Attack, Const::Stat::Player::INIT_ATTACK },
         { StatType::Defense, Const::Stat::Player::INIT_DEFENSE },
-        { StatType::Exp, 0 },
+        { StatType::Exp, (float)0 },
     }));
     playerStat->SetName(format("{}'s Stat", newPlayerEntity->GetName()));
 
@@ -182,6 +182,7 @@ shared_ptr<Entity> CreationUtil::CreateNpc(Vector2Int position)
     npcEntity->AddComponent<Position>(std::make_shared<Position::ConstructParameter>(position.x, position.y, npcEntity));
     npcEntity->AddComponent<Renderer>(std::make_shared<Renderer::ConstructionParameter>(Const::Map::NPC, npcEntity));
     npcEntity->AddComponent<DungeonObjectTag>(std::make_shared<DungeonObjectTag::ConstructionParameter>(npcEntity, DungeonTagTypes::Alchemist));
+    npcEntity->AddComponent<Npc>(std::make_shared<Component::ConstructionParamterBase>(npcEntity));
     npcEntity->AddComponent<AlchemyShop>(std::make_shared<InteractableObject::ConstructionParameter>(npcEntity, InteractableObjectTags::AlchemyShop));
 
     return npcEntity;
@@ -206,7 +207,7 @@ shared_ptr<Entity> CreationUtil::CreateMonsterBase(Vector2Int position, char dis
                 { StatType::Attack, monsterData->attack },
                 { StatType::Defense, monsterData->defense },
                 { StatType::AttackDelay, monsterData->attackDelay },
-                { StatType::Exp, monsterData->exp },
+                { StatType::Exp, (float)monsterData->exp },
             }));
 
     return monsterEntity;

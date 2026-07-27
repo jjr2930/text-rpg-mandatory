@@ -24,7 +24,7 @@ public :
 
     class Buff {
     public:
-        Buff(StatType statType, OperatorType operatorType, float value, bool isInstant , double duration, double interval );
+        Buff(StatType statType, OperatorType operatorType, float value, bool isInstant , double duration, double interval, bool applyOnlyOnce );
         StatType statType;
         OperatorType operatorType;
         bool isInstant;
@@ -33,12 +33,13 @@ public :
         double lastAppliedTime; // 마지막으로 적용된 시간
         double startTime;
         double interval; // 버프 적용 간격 (초)
+        bool applyOnlyOnce;
     };
 
     using Component::Component;
     Stat(int64_t id, const std::string& name, std::shared_ptr<IConstructionParameter> params);
 
-    void AddBuff(StatType statType, OperatorType operatorType, float value, bool isInstant , double duration, double interval);
+    void AddBuff(StatType statType, OperatorType operatorType, float value, bool isInstant , double duration, double interval, bool applyOnlyOnce);
     void AddBuff(const std::shared_ptr<ConsumableItemData> itemData);
     void AddStat(StatType statType, float value);
 

@@ -16,15 +16,17 @@ using namespace std;
 class ConsumableItemData : public IItem
 {
 public:
-    ConsumableItemData();
+    using IItem::IItem;
+
 public:
     int cost;
     StatType statType;
     OperatorType operatorType;
     float amount;
     bool isInstant;
-    double duration;
-    double interval;
+    float duration;
+    float interval;
+    bool applyOnlyOnce;
 };
 
 /// <summary>

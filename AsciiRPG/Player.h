@@ -65,6 +65,7 @@ private:
     void Attack();
     void Interact();
     void AddExp(int exp);
+    void ClampInventoryCursorIndex();
     int GetInventoryMinIndexForCurrentPage() const;
     int GetInventoryMaxIndexForCurrentPage() const;
     void ProcessIngameModeInput(Virtualkey inputKey);

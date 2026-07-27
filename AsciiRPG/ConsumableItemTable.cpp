@@ -70,20 +70,17 @@ void ConsumableItemTable::Init()
             continue;
 
         newItemData->name = iter["name"].get<std::string>(); 
+        newItemData->itemType = ItemType::Consumable;   
         newItemData->cost = iter["cost"].get<int>();
         newItemData->isUsable= iter["isUsable"].get<bool>();
         newItemData->statType = iter["statType"].get<StatType>();
         newItemData->operatorType = iter["operatorType"].get<OperatorType>();
         newItemData->amount = iter["amount"].get<float>();
         newItemData->isInstant = iter["isInstant"].get<bool>();
-        newItemData->duration = iter["duration"].get<double>();
-        newItemData->interval = iter["interval"].get<double>();
+        newItemData->duration = iter["duration"].get<float>();
+        newItemData->interval = iter["interval"].get<float>();
+        newItemData->applyOnlyOnce = iter["applyOnlyOnce"].get<bool>();
 
         data[newItemData->key] = newItemData;
     }
-}
-
-ConsumableItemData::ConsumableItemData()
-{
-    itemType = ItemType::Consumable;
 }

@@ -4,11 +4,14 @@
 #include <iostream>
 
 #include "TitleDrawer.h"
+#include "GameManager.h"
 
 using namespace std;
 
 void TitleDrawer::ProcessTitle()
 {
+    system("cls");
+
     string title = R"(
   ____    ____       _       ____    ___    _   _
  |  _ \  |  _ \     / \     / ___|  / _ \  | \ | |
@@ -32,4 +35,6 @@ void TitleDrawer::ProcessTitle()
 
     cout << title;
     _getch();
+
+    GameManager::GetInstance().SetState(GameManager::GameState::Ingame);
 }

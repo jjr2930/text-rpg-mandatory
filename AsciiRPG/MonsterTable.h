@@ -22,7 +22,7 @@ public:
     float attack;
     float defense;
     int exp;
-    double attackDelay;
+    float attackDelay;
 };
 
 class MonsterTable

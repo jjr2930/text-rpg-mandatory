@@ -21,6 +21,7 @@
 #include "Dragon.h"
 #include "GearTable.h"
 #include "InventoryItem.h"
+#include "GameManager.h"
 
 using namespace std;
 
@@ -101,7 +102,7 @@ void Player::TakeDamage(int damage)
     if (currentHealth <= 0)
     {
         amIDead = true;
-        Logger::LogInfo("Player is dead!");
+        GameManager::GetInstance().SetState(GameManager::GameState::End);
     }
 }
 
@@ -480,6 +481,18 @@ void Player::AddExp(int exp)
     }
 }
 
+/// <summary>
+/// TODO: 이함수를 사용하지 않고 inventory cusor index를 clamping하는 부분들은 이 함수를 사용하게 바꾼다.
+/// </summary>
+void Player::ClampInventoryCursorIndex()
+{
+    int minIndex = GetInventoryMinIndexForCurrentPage();
+    int maxIndex = GetInventoryMaxIndexForCurrentPage();
+
+    inventoryCursorIndex = max(minIndex, inventoryCursorIndex);
+    inventoryCursorIndex = min(maxIndex, inventoryCursorIndex);
+}
+
 Player::CurrentInputMode Player::GetCurrentInputMode() const
 {
     return currentInputMode;
@@ -547,7 +560,7 @@ void Player::ProcessIngameModeInput(Virtualkey inputKey)
         case Virtualkey::i:
         case Virtualkey::I:
             currentInputMode = CurrentInputMode::Inventory;
-            inventoryCursorIndex = 0;
+            ClampInventoryCursorIndex();
             break;
 
         default:
@@ -650,6 +663,8 @@ void Player::ProcessInventoryModeInput(Virtualkey inputKey)
                     default:
                         break;
                 }
+
+                ClampInventoryCursorIndex();
             }
             break;
         default:

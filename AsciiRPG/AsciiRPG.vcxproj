@@ -172,6 +172,7 @@
     <ClCompile Include="Dragon.cpp" />
     <ClCompile Include="DropItemData.cpp" />
     <ClCompile Include="DungeonObjectTag.cpp" />
+    <ClCompile Include="EndingDrawer.cpp" />
     <ClCompile Include="Entity.cpp" />
     <ClCompile Include="Entrance.cpp" />
     <ClCompile Include="Exit.cpp" />
@@ -187,7 +188,6 @@
     <ClCompile Include="InventoryItem.cpp" />
     <ClCompile Include="FieldItem.cpp" />
     <ClCompile Include="ItemBank.cpp" />
-    <ClCompile Include="ItemData.cpp" />
     <ClCompile Include="MonsterItemDropTable.cpp" />
     <ClCompile Include="ConsumableItemTable.cpp" />
     <ClCompile Include="LevelExpTable.cpp" />
@@ -237,6 +237,7 @@
     <ClInclude Include="Dragon.h" />
     <ClInclude Include="DropItemData.h" />
     <ClInclude Include="DungeonObjectTag.h" />
+    <ClInclude Include="EndingDrawer.h" />
     <ClInclude Include="Entity.h" />
     <ClInclude Include="Entrance.h" />
     <ClInclude Include="Enums.h" />

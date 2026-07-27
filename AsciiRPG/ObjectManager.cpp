@@ -55,3 +55,14 @@ void ObjectManager::PrintCurrentState()
         Logger::LogInfo(format("Object ID: {}, Name: {}, useCount : {}", pair.first, pair.second->GetName(), pair.second.use_count()));
     }
 }
+
+void ObjectManager::Clear()
+{
+    for (auto& pair : createdObjects)
+    {
+        Logger::LogInfo(format("Destroying Object ID: {}, Name: {}", pair.first, pair.second->GetName()));
+    }
+
+    createdEntities.clear();
+    createdObjects.clear();
+}

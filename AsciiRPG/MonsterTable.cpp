@@ -38,7 +38,7 @@ void MonsterTable::Init()
         data.attack = element["attack"].get<float>();
         data.defense = element["defense"].get<float>();
         data.exp = element["exp"].get<int>();
-        data.attackDelay = element["attackDelay"].get<double>();
+        data.attackDelay = element["attackDelay"].get<float>();
         monsterDataList.push_back(make_shared<MonsterData>(data));
     }
 }

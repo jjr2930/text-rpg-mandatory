@@ -13,6 +13,7 @@ using namespace std;
 
 Npc::Npc(int64_t id, const std::string& name, std::shared_ptr<IConstructionParameter> params)
     : Component(id, name, params)
+    , lastOverlapEntityId(-1)
 {
     if (auto entityPtr = entity.lock())
     {
@@ -30,7 +31,7 @@ void Npc::Update()
     {
         if (lastOverlapEntityId != player->GetId())
         {
-            Logger::LogInfo("Stay awhile and listen!");
+            Logger::LogInfo("If you want to talk to me press 'E'");
 
             lastOverlapEntityId = player->GetId();
         }

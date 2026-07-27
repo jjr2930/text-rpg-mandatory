@@ -62,6 +62,7 @@ public:
     void DestroyEntity(shared_ptr<Entity> entity);
     void PrintCurrentState();
     //void DeleteReservedObjects();
+    void Clear();
 
 private:
     unordered_map<int64_t, shared_ptr<Object>> createdObjects;

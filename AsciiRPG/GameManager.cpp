@@ -17,6 +17,9 @@
 #include "GameTime.h"
 #include "MonsterTable.h"
 #include "ItemBank.h"
+#include "TitleDrawer.h"
+#include "EndingDrawer.h"
+#include "GameManagerBridge.h"  
 
 #include <memory>
 #include <vector>
@@ -25,53 +28,48 @@
 
 using namespace std;
 
-GameManager::GameManager()
-    : currentMapIndex(0)
-{
-
-    CreationUtil::CreatePlayer(Vector2Int(3, 3));
-
-    //1 is town map
-    maps.reserve(Const::Map::DUNGEON_DEPTH + 1);
-
-    shared_ptr<Map> townMap = CreationUtil::CreateTownMap();
-    maps.emplace_back(townMap);
-
-    RandomMapGenerator rmg;
-
-    for (int i = 1; i < Const::Map::DUNGEON_DEPTH + 1; ++i)
-    {
-        shared_ptr<Map> newMap = make_shared<Map>(Const::Map::DEFAULT_WIDTH, Const::Map::DEFAULT_HEIGHT);
-
-        rmg.GenerateRandomMap(Const::Map::DEFAULT_WIDTH, Const::Map::DEFAULT_HEIGHT, i, newMap);
-
-        maps.emplace_back(newMap);
-    }
-
-    shared_ptr<Map> dragonRoom = CreationUtil::CreateDragonRoom();
-    maps.emplace_back(dragonRoom);
-
-    currentMapIndex = 0;
-    CreateCurrentMapObjects(true);
-
-    auto virtualDisplayEntity = CreationUtil::CreateVirtualDisplay();
-    virtualDisplay = virtualDisplayEntity->GetComponent<VirtualDisplay>();
-}
+SINGLETON_INITIALIZER(GameManager)
 
 void GameManager::Update()
 {
     GameTime::CalculateDeltaTime();
 
-    auto entities = ObjectManager::GetInstance().GetAllEntities();
-    for (auto& entity : *entities)
+    switch (currentGameState)
     {
-            //TODO: 음?? Entity가 없는 경우가 있을 수 있는데 왜 동작하지?
-        entity->Update();
-        //ObjectManager::GetInstance().PrintCurrentState();
-    }
+        case GameManager::GameState::Title:
+            {
+                TitleDrawer titleDrawer;
+                titleDrawer.ProcessTitle();
+            }
+            break;
 
-    //TODO: 약간 억지 같음
-    virtualDisplay->Render();
+        case GameManager::GameState::Ingame:
+            {
+                auto entities = ObjectManager::GetInstance().GetAllEntities();
+                for (auto& entity : *entities)
+                {
+                    if (this->currentGameState == GameManager::GameState::End)
+                        return;
+                    
+                    //TODO: 음?? Entity가 없는 경우가 있을 수 있는데 왜 동작하지?
+                    entity->Update();
+                    //ObjectManager::GetInstance().PrintCurrentState();
+                }
+
+                //TODO: 약간 억지 같음
+                virtualDisplay->Render();
+            }
+            break;
+        case GameManager::GameState::End:
+            {
+                EndingDrawer endingDrawer;
+                endingDrawer.ProcessEnding();
+            }
+            break;
+
+        default:
+            break;
+    }
 }
 
 void GameManager::HandleEvent(shared_ptr<EventParameter> message)
@@ -189,4 +187,63 @@ void GameManager::ChangeMap(int newMapIndex)
     CreateCurrentMapObjects(oldIndex < newMapIndex);
 
     Logger::LogInfo(format("change map, index: {}", currentMapIndex));
+}
+
+void GameManager::SetState(GameState newState)
+{
+    currentGameState = newState;
+    Logger::LogInfo(format("state changed to {}", static_cast<int>(newState)));
+    if (newState == GameState::Ingame)
+    {
+        auto bridgeEntity= ObjectManager::GetInstance().CreateEntity();
+        bridgeEntity->SetName("GameManagerBridgeEntity");
+
+        auto bridgeComponent = bridgeEntity->AddComponent<GameManagerBridge>(make_shared<Component::ConstructionParamterBase>(bridgeEntity));
+        bridgeComponent->SetName(format("{}'s GameManagerBridge", bridgeEntity->GetName()));
+
+
+        CreationUtil::CreatePlayer(Vector2Int(3, 3));
+
+        //1 is town map
+        maps.reserve(Const::Map::DUNGEON_DEPTH + 1);
+
+        shared_ptr<Map> townMap = CreationUtil::CreateTownMap();
+        maps.emplace_back(townMap);
+
+        RandomMapGenerator rmg;
+
+        for (int i = 1; i < Const::Map::DUNGEON_DEPTH + 1; ++i)
+        {
+            shared_ptr<Map> newMap = make_shared<Map>(Const::Map::DEFAULT_WIDTH, Const::Map::DEFAULT_HEIGHT);
+
+            rmg.GenerateRandomMap(Const::Map::DEFAULT_WIDTH, Const::Map::DEFAULT_HEIGHT, i, newMap);
+
+            maps.emplace_back(newMap);
+        }
+
+        shared_ptr<Map> dragonRoom = CreationUtil::CreateDragonRoom();
+        maps.emplace_back(dragonRoom);
+
+        currentMapIndex = 0;
+        CreateCurrentMapObjects(true);
+
+        auto virtualDisplayEntity = CreationUtil::CreateVirtualDisplay();
+        virtualDisplay = virtualDisplayEntity->GetComponent<VirtualDisplay>();
+    }
+    else
+    {
+        Logger::LogInfo("Clear");
+        ObjectManager::GetInstance().Clear();
+    }
+}
+
+GameManager::GameState GameManager::GetState()
+{
+    return currentGameState;
+}
+
+void GameManager::Init()
+{
+    currentMapIndex = 0;
+    currentGameState = GameState::Title;
 }

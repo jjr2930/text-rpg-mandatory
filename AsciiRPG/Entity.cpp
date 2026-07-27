@@ -2,6 +2,7 @@
 #include "Entity.h"
 #include "Component.h"
 #include "Enums.h"
+#include "GameManager.h"
 
 #include <format>
 
@@ -22,6 +23,9 @@ void Entity::Update()
 {
     for (auto& component : components)
     {
+        if (GameManager::GetInstance().GetState() == GameManager::GameState::End)
+            return;
+
         if (!component->GetIsStarted())
         {
             component->Start();

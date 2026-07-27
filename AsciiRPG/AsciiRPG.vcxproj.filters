@@ -179,9 +179,6 @@
     <ClCompile Include="Array2D.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
-    <ClCompile Include="ItemData.cpp">
-      <Filter>소스 파일</Filter>
-    </ClCompile>
     <ClCompile Include="ItemBank.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
@@ -192,6 +189,9 @@
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="TitleDrawer.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="EndingDrawer.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
   </ItemGroup>
@@ -401,6 +401,9 @@
       <Filter>헤더 파일</Filter>
     </ClInclude>
     <ClInclude Include="TitleDrawer.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="EndingDrawer.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
   </ItemGroup>

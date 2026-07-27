@@ -9,7 +9,8 @@
     "amount": 30.0,
     "isInstant": true,
     "duration": 0.0,
-    "interval": 0.0
+    "interval": 0.0,
+    "applyOnlyOnce": true
   },
   {
     "key": 2002,
@@ -21,7 +22,8 @@
     "amount": 120.0,
     "isInstant": true,
     "duration": 0.0,
-    "interval": 0.0
+    "interval": 0.0,
+    "applyOnlyOnce": true
   },
   {
     "key": 2005,
@@ -33,7 +35,8 @@
     "amount": 10.0,
     "isInstant": false,
     "duration": 10.0,
-    "interval": 1.0
+    "interval": 1.0,
+    "applyOnlyOnce": false
   },
   {
     "key": 2006,
@@ -45,7 +48,8 @@
     "amount": 8.0,
     "isInstant": false,
     "duration": 10.0,
-    "interval": 1.0
+    "interval": 1.0,
+    "applyOnlyOnce": false
   },
   {
     "key": 2007,
@@ -57,7 +61,8 @@
     "amount": 1.25,
     "isInstant": false,
     "duration": 60.0,
-    "interval": 0.0
+    "interval": 0.0,
+    "applyOnlyOnce": true
   },
   {
     "key": 2008,
@@ -69,7 +74,8 @@
     "amount": 1.25,
     "isInstant": false,
     "duration": 60.0,
-    "interval": 0.0
+    "interval": 0.0,
+    "applyOnlyOnce": true
   },
   {
     "key": 2009,
@@ -81,7 +87,8 @@
     "amount": 1.3,
     "isInstant": false,
     "duration": 20.0,
-    "interval": 0.0
+    "interval": 0.0,
+    "applyOnlyOnce": true
   },
   {
     "key": 2010,
@@ -93,7 +100,8 @@
     "amount": 0.0,
     "isInstant": true,
     "duration": 0.0,
-    "interval": 0.0
+    "interval": 0.0,
+    "applyOnlyOnce": true
   },
   {
     "key": 2012,
@@ -105,7 +113,8 @@
     "amount": 0.0,
     "isInstant": true,
     "duration": 0.0,
-    "interval": 0.0
+    "interval": 0.0,
+    "applyOnlyOnce": true
   },
   {
     "key": 2013,
@@ -117,7 +126,8 @@
     "amount": 8.0,
     "isInstant": false,
     "duration": 300.0,
-    "interval": 0.0
+    "interval": 0.0,
+    "applyOnlyOnce": true
   },
   {
     "key": 2015,
@@ -129,7 +139,8 @@
     "amount": 12.0,
     "isInstant": false,
     "duration": 15.0,
-    "interval": 1.0
+    "interval": 1.0,
+    "applyOnlyOnce": false
   },
   {
     "key": 2016,
@@ -141,7 +152,8 @@
     "amount": 65.0,
     "isInstant": true,
     "duration": 0.0,
-    "interval": 0.0
+    "interval": 0.0,
+    "applyOnlyOnce": true
   },
   {
     "key": 2017,
@@ -153,7 +165,8 @@
     "amount": 40.0,
     "isInstant": true,
     "duration": 0.0,
-    "interval": 0.0
+    "interval": 0.0,
+    "applyOnlyOnce": true
   },
   {
     "key": 2018,
@@ -165,7 +178,8 @@
     "amount": 130.0,
     "isInstant": true,
     "duration": 0.0,
-    "interval": 0.0
+    "interval": 0.0,
+    "applyOnlyOnce": true
   },
   {
     "key": 2019,
@@ -177,7 +191,8 @@
     "amount": 1.4,
     "isInstant": false,
     "duration": 30.0,
-    "interval": 0.0
+    "interval": 0.0,
+    "applyOnlyOnce": true
   },
   {
     "key": 2020,
@@ -189,7 +204,8 @@
     "amount": 1.4,
     "isInstant": false,
     "duration": 30.0,
-    "interval": 0.0
+    "interval": 0.0,
+    "applyOnlyOnce": true
   },
   {
     "key": 2021,
@@ -201,7 +217,8 @@
     "amount": 1.5,
     "isInstant": false,
     "duration": 12.0,
-    "interval": 0.0
+    "interval": 0.0,
+    "applyOnlyOnce": true
   },
   {
     "key": 2022,
@@ -213,7 +230,8 @@
     "amount": 18.0,
     "isInstant": false,
     "duration": 12.0,
-    "interval": 1.0
+    "interval": 1.0,
+    "applyOnlyOnce": false
   },
   {
     "key": 2023,
@@ -225,7 +243,8 @@
     "amount": 0.0,
     "isInstant": true,
     "duration": 0.0,
-    "interval": 0.0
+    "interval": 0.0,
+    "applyOnlyOnce": true
   },
   {
     "key": 2024,
@@ -237,7 +256,8 @@
     "amount": 14.0,
     "isInstant": false,
     "duration": 180.0,
-    "interval": 0.0
+    "interval": 0.0,
+    "applyOnlyOnce": true
   },
   {
     "key": 2025,
@@ -249,6 +269,7 @@
     "amount": 25.0,
     "isInstant": false,
     "duration": 10.0,
-    "interval": 1.0
+    "interval": 1.0,
+    "applyOnlyOnce": false
   }
 ]

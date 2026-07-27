@@ -16,9 +16,9 @@ Stat::Stat(int64_t id, const std::string& name, std::shared_ptr<IConstructionPar
     stats = constructionParams->initialStats;
 }
 
-void Stat::AddBuff(StatType statType, OperatorType operatorType, float value, bool isInstant, double duration, double interval)
+void Stat::AddBuff(StatType statType, OperatorType operatorType, float value, bool isInstant, double duration, double interval, bool applyOnlyOnce)
 {
-    Buff newBuff(statType, operatorType, value, isInstant, duration, interval);
+    Buff newBuff(statType, operatorType, value, isInstant, duration, interval, applyOnlyOnce);
     if (isInstant)
     {
         assert(stats.contains(statType) && "StatType does not exist in stats. Cannot apply instant buff."); 
@@ -40,7 +40,8 @@ void Stat::AddBuff(const std::shared_ptr<ConsumableItemData> itemData)
         itemData->amount,
         itemData->isInstant, 
         itemData->duration, 
-        itemData->interval
+        itemData->interval,
+        itemData->applyOnlyOnce
     );
 }
 
@@ -82,11 +83,42 @@ float Stat::GetStat(StatType statType)
 {
     assert(stats.contains(statType) && "StatType does not exist in stats. Cannot apply instant buff."); 
 
-    return stats[statType];
+    float result = stats[statType]; 
+    for (auto& buff : buffs)
+    {
+        if (!buff.applyOnlyOnce)
+            continue;
+
+        if (buff.statType == statType)
+        {
+            switch (buff.operatorType)
+            {
+                case OperatorType::Add:
+                    result += buff.value;
+                    break;
+                case OperatorType::Subtract:
+                    result -= buff.value;
+                    break;
+                case OperatorType::Multiply:
+                    result *= buff.value;
+                    break;
+                case OperatorType::Divide:
+                    assert(buff.value != 0.0f && "Division by zero in GetStat");
+                    result /= buff.value;
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+    return result;
 }
 
 void Stat::ProcessBuff(Buff& buff)
 {
+    if (buff.applyOnlyOnce)
+        return;
+
     Logger::LogInfo(std::format("Applied buff: {},{},{}", 
          EnumUtility::ToString(buff.statType), EnumUtility::ToString(buff.operatorType), buff.value));
 
@@ -105,6 +137,7 @@ void Stat::ProcessBuff(Buff& buff)
             break;
 
         case OperatorType::Divide:
+            assert(buff.value != 0.0f && "Division by zero in ProcessBuff");
             stats[buff.statType] /= buff.value;
             break;
 
@@ -118,7 +151,7 @@ void Stat::ProcessBuff(Buff& buff)
 
 }
 
-Stat::Buff::Buff(StatType statType, OperatorType operatorType, float value, bool isInstant , double duration, double interval )
+Stat::Buff::Buff(StatType statType, OperatorType operatorType, float value, bool isInstant , double duration, double interval, bool applyOnlyOnce )
     : statType(statType)
     , operatorType(operatorType)
     , value(value)
@@ -127,5 +160,6 @@ Stat::Buff::Buff(StatType statType, OperatorType operatorType, float value, bool
     , interval(interval)
     , lastAppliedTime(0.0)
     , startTime(0.0)
+    , applyOnlyOnce(applyOnlyOnce)
 {
 }
